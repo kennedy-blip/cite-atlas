@@ -1,0 +1,10 @@
+{
+  "name": "CITE-ATLAS",
+  "short_name": "CITE-ATLAS",
+  "description": "Private offline-first research library and citation studio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0f15",
+  "theme_color": "#11131a",
+  "icons": []
+}
