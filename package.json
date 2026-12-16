@@ -1,0 +1,30 @@
+{
+  "name": "cite-atlas",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=22 <23" },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "check:no-typescript": "node scripts/check-no-typescript.mjs",
+    "audit:source": "node scripts/audit-source.mjs",
+    "test": "node --test",
+    "verify": "npm run check:no-typescript && npm run audit:source && npm test && npm run build"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "bibtex-parse-js": "^0.0.24",
+    "citeproc": "^2.4.63",
+    "fflate": "^0.8.2",
+    "lucide-svelte": "^0.468.0",
+    "svelte": "^5.43.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "@sveltejs/vite-plugin-svelte": "^5.1.1",
+    "vite": "^6.4.1"
+  }
+}
