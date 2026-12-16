@@ -1,0 +1,60 @@
+name: CITE-ATLAS Build and Bundle APK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # This is intentionally the first repository check and runs before setup/install.
+      - name: Reject authored TypeScript
+        shell: bash
+        run: |
+          set -euo pipefail
+          if find . -path './.git' -prune -o -path './node_modules' -prune -o -type f \( -name '*.ts' -o -name '*.tsx' -o -name '*.mts' -o -name '*.cts' -o -name '*.d.ts' -o -name 'tsconfig.json' \) -print | grep .; then
+            echo "Forbidden TypeScript files detected"
+            exit 1
+          fi
+          if grep -RInE '<script[^>]*lang=["'"'"']ts["'"'"']' --include='*.svelte' --exclude-dir=.git .; then
+            echo "TypeScript Svelte script detected"
+            exit 1
+          fi
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Re-run TypeScript gate
+        run: npm run check:no-typescript
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Audit authored source
+        run: npm run audit:source
+
+      - name: Build static web app
+        run: npm run build
+
+      - name: Upload web build
+        uses: actions/upload-artifact@v4
+        with:
+          name: cite-atlas-web-dist
+          path: dist/
+          if-no-files-found: error
