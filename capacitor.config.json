@@ -1,0 +1,6 @@
+{
+  "appId": "com.citeatlas.app",
+  "appName": "CITE-ATLAS",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
